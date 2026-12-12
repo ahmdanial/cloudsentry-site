@@ -1,6 +1,4 @@
 # Built by scripts/build-demo-site.sh; the Pages workflow rebuilds it.
 site/
-# Videos are too large for git: host them elsewhere and link them.
-assets/media/
 node_modules/
 .claude/
