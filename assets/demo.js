@@ -125,6 +125,18 @@
     paint();
   })();
 
+  // ── Hero: copy the clone command ─────────────────────────────────────────
+  $$("[data-clone]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var t = b.previousElementSibling.textContent;
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(t).then(function () {
+        b.textContent = "Copied"; b.setAttribute("data-done", "");
+        setTimeout(function () { b.textContent = "Copy"; b.removeAttribute("data-done"); }, 1600);
+      }, function () {});
+    });
+  });
+
   // Pinned sequences run only with motion, on screens wide enough to pin.
   var mm = motion ? gsap.matchMedia() : null;
   var PIN = "(min-width: 768px) and (min-height: 560px)";

@@ -123,18 +123,6 @@ html.lenis, html.lenis body { height: auto; }
   html.js .nav-links a { display: block; padding-block: var(--s-3); font-size: var(--fs-body); border-top: var(--hairline); }
 }
 
-/* ── Status strip ───────────────────────────────────────────────────────── */
-.strip { background: var(--ink); color: var(--paper); font-size: var(--fs-small); }
-.strip-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--s-2) var(--s-5); padding-block: var(--s-3); text-align: center; }
-.strip-dot { inline-size: 7px; block-size: 7px; border-radius: 50%; background: var(--paper); opacity: 0.55; flex: none; }
-.strip a { color: var(--paper); text-underline-offset: 3px; }
-.strip a:hover { text-decoration-thickness: 2px; }
-.strip a:focus-visible { outline-color: var(--paper); }
-@media (max-width: 767px) {
-  .strip-long, .strip-dot { display: none; }
-  .strip-inner { font-size: 0.8125rem; gap: var(--s-1) var(--s-4); }
-}
-
 /* ── 01 Hero ────────────────────────────────────────────────────────────── */
 /* Headline across the top; lead and CTAs below it; then the 16-second film,
    full width; the stats band last. */
@@ -587,3 +575,192 @@ button.tr:hover b, button.tr:focus-visible b { text-decoration: underline; text-
   .footer-links, .footer-note { grid-column: 1 / -1; }
   .footer-note { margin-top: var(--s-7); }
 }
+
+/* ══ Header and hero, v2 ═══════════════════════════════════════════════════
+   A floating pill nav; a centred hero with badge, clone command, trust points
+   and the film in an app window. Layered over the nav and hero rules above. */
+
+/* ── Header: a floating pill bar ────────────────────────────────────────── */
+.nav.nav-v2 {
+  background: transparent; border-bottom: 0;
+  padding-block: var(--s-3);
+  pointer-events: none;            /* the bar itself takes the clicks */
+}
+.nav-v2 .nav-inner {
+  pointer-events: auto;
+  min-block-size: 60px; gap: var(--s-5);
+  padding-inline: var(--s-4) var(--s-2);
+  background: rgba(250, 250, 248, 0.78);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px);
+  border: 1px solid var(--rule); border-radius: var(--r-pill);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 10px 30px -18px rgba(20, 20, 19, 0.35);
+  max-width: min(1240px, calc(100% - 2 * var(--margin)));
+}
+.nav-v2 .brand-logo { block-size: 34px; }
+.nav-v2 .nav-nav { margin-inline: auto; }
+.nav-v2 .nav-links { gap: var(--s-1); }
+.nav-v2 .nav-links a {
+  display: inline-block; padding: var(--s-2) var(--s-4); border-radius: var(--r-pill);
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.nav-v2 .nav-links a:hover { background: var(--paper-sunk); }
+.nav-v2 .nav-links a[aria-current] { background: var(--ink); color: var(--paper); text-decoration: none; }
+.nav-v2 .nav-gh {
+  display: inline-flex; align-items: center; justify-content: center;
+  inline-size: 40px; block-size: 40px; border-radius: 50%; color: var(--ink);
+  border: 1px solid var(--rule);
+}
+.nav-v2 .nav-gh:hover { background: var(--paper-sunk); }
+.nav-v2 .nav-gh svg { inline-size: 18px; block-size: 18px; fill: currentColor; }
+.nav-v2 .nav-cta { margin: 0; }
+@media (max-width: 1100px) { .nav-v2 .nav-links li.nav-hide-md { display: none; } }
+@media (max-width: 959px) {
+  .nav-v2 .nav-inner { border-radius: 24px; padding-inline: var(--s-4) var(--s-3); }
+  .nav-v2 .nav-gh { display: none; }
+  .nav-v2 .nav-links li.nav-hide-md { display: list-item; }
+  html.js .nav-v2 .nav-links a { border-radius: 0; padding-inline: 0; }
+  html.js .nav-v2 .nav-links a[aria-current] { background: none; color: var(--ink); }
+}
+
+/* ── Hero ───────────────────────────────────────────────────────────────── */
+.hero.hero-v2 { padding-block: clamp(3rem, 1rem + 6vw, 7.5rem) 0; isolation: isolate; }
+
+/* Backdrop: a faint grid that fades out, and a soft brand-colour glow behind the film. */
+.hero-v2::before {
+  content: ""; position: absolute; inset: 0 0 auto; block-size: 900px; z-index: -1; pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+          mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+.hero-v2 .hero-head { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
+.hero-v2 .hero-head > * { max-inline-size: 100%; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: var(--s-3);
+  padding: 6px var(--s-4) 6px 6px; border: 1px solid var(--rule); border-radius: var(--r-pill);
+  background: var(--paper-raise); font-size: var(--fs-small); color: var(--ink-2);
+  box-shadow: 0 6px 20px -14px rgba(20, 20, 19, 0.4);
+}
+.hero-badge b {
+  flex: none; white-space: nowrap; padding: 3px 10px; border-radius: var(--r-pill); font-weight: 500; font-size: 0.8125rem;
+  color: #fff; background: linear-gradient(90deg, #1fa2ff, #2b3fd1 55%, #7b4dff);
+}
+.hero-badge .num { color: var(--ink); }
+
+.hero-v2 .hero-title {
+  margin-top: clamp(1.75rem, 1rem + 2vw, 3rem);
+  font-size: clamp(3.25rem, 1rem + 8.4vw, 10.5rem);
+  max-width: 13ch;
+}
+.hero-v2 .hero-title em { position: relative; display: inline-block; }
+.hero-v2 .hero-title em svg {
+  position: absolute; left: -2%; bottom: -0.16em; inline-size: 104%; block-size: 0.2em; overflow: visible;
+}
+.hero-v2 .hero-title em path { fill: none; stroke: url(#cs-ink-grad); stroke-width: 6; stroke-linecap: round; }
+
+.hero-v2 .hero-lead { margin-top: var(--s-6); max-width: 42ch; margin-inline: auto; }
+.hero-v2 .hero-cta { justify-content: center; margin-top: var(--s-6); }
+
+/* The clone command: copy it in one click. */
+.hero-clone {
+  display: inline-flex; align-items: center; gap: var(--s-3); margin-top: var(--s-5);
+  padding: 6px 6px 6px var(--s-4); border-radius: var(--r-pill);
+  background: var(--ink); color: #e9e8e3; font: 400 0.875rem / 1.4 var(--font-mono);
+  max-inline-size: 100%;
+}
+.hero-clone code { background: none; border: 0; padding: 0; color: inherit; font: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hero-clone code::before { content: "$ "; color: #8c897f; }
+.hero-clone button {
+  flex: none; min-block-size: 32px; padding: 0 var(--s-4); border-radius: var(--r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.22); background: transparent; color: #fff;
+  font: 500 0.8125rem / 1 var(--font-text); cursor: pointer;
+}
+.hero-clone button:hover { background: rgba(255, 255, 255, 0.08); }
+.hero-clone button[data-done] { color: #8fd6ae; border-color: #8fd6ae; }
+
+/* Three short reasons to trust it. */
+.hero-trust {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3) var(--s-6);
+  margin-top: var(--s-6); font-size: var(--fs-small); color: var(--ink-2);
+}
+.hero-trust li { display: inline-flex; align-items: center; gap: var(--s-2); text-align: start; }
+.hero-trust svg { inline-size: 18px; block-size: 18px; flex: none; stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The film, in an app window, with a glow behind it and two notes beside it. */
+.hero-v2 .hero-film { margin-top: clamp(3rem, 1.5rem + 4vw, 5.5rem); }
+.film-stage { position: relative; max-width: 1240px; margin-inline: auto; }
+.film-stage::before {
+  content: ""; position: absolute; inset: 8% 6% -6%; z-index: -1; border-radius: 40px;
+  background: radial-gradient(60% 60% at 30% 40%, rgba(31, 162, 255, 0.45), transparent 70%),
+              radial-gradient(60% 60% at 75% 60%, rgba(123, 77, 255, 0.42), transparent 70%);
+  filter: blur(60px);
+}
+.film-window {
+  border-radius: 14px; overflow: hidden; background: #0a0f1e;
+  border: 1px solid rgba(20, 20, 19, 0.14);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 40px 80px -40px rgba(10, 15, 30, 0.6), 0 12px 24px -12px rgba(10, 15, 30, 0.35);
+}
+.film-bar {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s-4);
+  padding: 10px var(--s-4); background: #111829; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  color: #9aa3b8; font: 400 0.8125rem / 1 var(--font-text);
+}
+.film-dots { display: flex; gap: 7px; }
+.film-dots i { inline-size: 11px; block-size: 11px; border-radius: 50%; background: #2a3247; }
+.film-url {
+  justify-self: center; display: inline-flex; align-items: center; gap: var(--s-2);
+  padding: 6px var(--s-4); border-radius: var(--r-pill); background: #0a0f1e; border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.film-url svg { inline-size: 12px; block-size: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.film-len { color: #6f7890; }
+.hero-v2 .film-frame { border: 0; border-radius: 0; }
+
+.film-note {
+  position: absolute; z-index: 2; display: grid; gap: 4px;
+  padding: var(--s-3) var(--s-4); border-radius: 12px; background: var(--paper-raise);
+  border: 1px solid var(--rule); box-shadow: 0 18px 40px -20px rgba(20, 20, 19, 0.45);
+  font-size: 0.8125rem; color: var(--ink-2); max-inline-size: 250px;
+}
+.film-note strong { color: var(--ink); font-weight: 500; font-size: var(--fs-small); }
+.film-note .row { display: flex; align-items: center; gap: var(--s-2); }
+.film-note-a { left: -4%; top: 22%; }
+.film-note-b { right: -4%; bottom: 18%; }
+.film-note .zero { font: 400 3rem / 0.9 var(--font-display); color: var(--ink); }
+.film-note .ill { color: var(--ink-3); font-size: 0.75rem; }
+@media (max-width: 1100px) { .film-note { display: none; } }
+
+.hero-v2 .hero-film figcaption { text-align: center; }
+
+@media (max-width: 767px) {
+  .hero-v2 .hero-title { font-size: clamp(2.75rem, 1rem + 9vw, 4rem); }
+  .hero-badge { font-size: 0.8125rem; text-align: start; border-radius: 18px; }
+  .hero-trust { flex-direction: column; align-items: center; gap: var(--s-2); }
+  .film-bar { grid-template-columns: auto 1fr; }
+  .film-len { display: none; }
+  .film-url { justify-self: end; }
+  .hero-clone code { font-size: 0.75rem; }
+}
+
+/* Motion: the underline draws in; the film window tilts back and flattens as it scrolls in. */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .hero-v2 .hero-title em path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pv-draw 900ms var(--ease-out) 900ms forwards; }
+  html.motion .hero-badge { animation: cs-fade var(--dur-reveal) var(--ease-out) both; }
+  html.motion .hero-v2 .hero-head > .hero-clone,
+  html.motion .hero-v2 .hero-head > .hero-trust { animation: cs-fade var(--dur-reveal) var(--ease-out) both; animation-delay: calc(var(--stagger) * 6); }
+  html.motion .film-note { animation: pv-pop 700ms var(--ease-out-expo) both; animation-delay: 1.4s; }
+  html.motion .film-note-b { animation-delay: 1.6s; }
+  @supports (animation-timeline: view()) {
+    html.motion .film-stage { perspective: 1600px; }
+    html.motion .film-window {
+      transform-origin: 50% 100%;
+      animation: pv-tilt linear both; animation-timeline: view(); animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@keyframes pv-draw { to { stroke-dashoffset: 0; } }
+@keyframes pv-pop { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes pv-tilt { from { transform: rotateX(14deg) scale(0.94); } to { transform: none; } }
